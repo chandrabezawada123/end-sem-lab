@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Attendance Tracker using useReducer</title>
+  <script src="https://unpkg.com/react/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f7f7f7;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      text-align: center;
+      margin-bottom: 25px;
+      border-bottom: 3px solid #007bff;
+      padding-bottom: 10px;
+    }
+    h2 {
+      color: #007bff;
+      margin-top: 30px;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+    }
+    li:last-child {
+      border-bottom: none;
+    }
+    button {
+      border: none;
+      padding: 10px 18px;
+      margin-left: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background-color 0.2s;
+    }
+    .present-btn {
+      background-color: #28a745; /* Green */
+      color: white;
+    }
+    .absent-btn {
+      background-color: #dc3545; /* Red */
+      color: white;
+    }
+    .reset-btn {
+      background-color: #6c757d; /* Gray */
+      color: white;
+      margin-top: 15px;
+      float: right;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #e9ecef;
+      color: #333;
+    }
+    .status-Present {
+      background-color: #d4edda; /* Light Green */
+      color: #155724;
+      font-weight: bold;
+    }
+    .status-Absent {
+      background-color: #f8d7da; /* Light Red */
+      color: #721c24;
+      font-weight: bold;
+    }
+    .status-Unknown {
+        background-color: #fefefe;
+        color: #6c757d;
+        font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useReducer } = React;
+
+    // --- 1. Initial State Definition ---
+    const initialStudents = [
+      { id: 101, name: 'Ava Sharma', status: 'Unknown' },
+      { id: 102, name: 'Ben Carter', status: 'Unknown' },
+      { id: 103, name: 'Chloe Davis', status: 'Unknown' },
+      { id: 104, name: 'Elias Khan', status: 'Unknown' },
+    ];
+
+    // --- 2. Reducer Function (State Logic) ---
+    // Manages state changes based on the dispatched action type.
+    function attendanceReducer(state, action) {
+      switch (action.type) {
+        case 'MARK
